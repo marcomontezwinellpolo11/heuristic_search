@@ -66,7 +66,11 @@ class MapGraph:
         If the node is already on the map, keep its edges and update its
         position.
         """
-        pass
+        if node in self._adj:
+            self._pos[node] = position
+        if node not in self._adj:
+            self._adj[node] = {}
+            self._pos[node] = position
 
     def add_edge(self, u, v, weight, directed=False):
         """
@@ -78,7 +82,15 @@ class MapGraph:
 
         If directed is False (the default), also connect v back to u.
         """
-        pass
+        if u == None or v == None:
+            raise KeyError("Both nodes must already be on the map! a new node needs a position and add_edge does not have one to give it!")
+        if u != None and v != None:
+            if directed == False:
+                self._adj[u] = {v:weight}
+                self._adj[v] = {u:weight}
+            if directed == True:
+                self._adj[u] = {v:weight}
+
 
     def get_neighbors(self, node):
         """
