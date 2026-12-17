@@ -94,7 +94,10 @@ class MapGraph:
         Return a list of (neighbor, weight) tuples for every edge leaving node.
         Return [] if the node has no edges or isn't on the map.
         """
-        pass
+        if node in self._adj:
+            return list(self._adj[node].items())
+        if node not in self._adj:
+            return []
 
     def get_nodes(self):
         """Return a list of every node on the map."""
