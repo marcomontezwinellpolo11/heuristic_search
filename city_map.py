@@ -101,7 +101,7 @@ class MapGraph:
 
     def get_nodes(self):
         """Return a list of every node on the map."""
-        pass
+        return list(self._adj.keys())
 
     def get_position(self, node):
         """Return the (x, y) position of node."""
