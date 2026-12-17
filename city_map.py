@@ -82,14 +82,11 @@ class MapGraph:
 
         If directed is False (the default), also connect v back to u.
         """
-        if u == None or v == None:
-            raise KeyError("Both nodes must already be on the map! a new node needs a position and add_edge does not have one to give it!")
-        if u != None and v != None:
-            if directed == False:
-                self._adj[u] = {v:weight}
-                self._adj[v] = {u:weight}
-            if directed == True:
-                self._adj[u] = {v:weight}
+        if u not in self._pos or v not in self._pos:
+            raise KeyError("Both nodes must already be on the map! A new node needs a position and add_edge does not have one to give it!")
+        self._adj[u][v] = weight
+        if not directed:
+            self._adj[v][u] = weight
 
 
     def get_neighbors(self, node):
