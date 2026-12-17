@@ -105,7 +105,7 @@ class MapGraph:
 
     def get_position(self, node):
         """Return the (x, y) position of node."""
-        pass
+        return self._pos[node]
 
 
 def build_grid_graph(rows):
